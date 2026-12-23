@@ -1,15 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Flask Website</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Welcome {{ username }}</h1>
+{% block title %}
+Index Page
+{% endblock %}
 
-    <p>Age: {{ age }}</p>
+{% block content %}
 
-    <p>Role: {{ role }}</p>
+<h1>this is the index page for testing, {{user.username}}, you are an {{user.role}} user right ?</h1>
 
-</body>
-</html>
+{% endblock %}
