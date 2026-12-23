@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}
+User Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>Welcome {{ user.username }}</h1>
+
+<p>Role: {{ user.role }}</p>
+
+{% if user.active %}
+
+    <p>Account Status: Active</p>
+
+{% else %}
+
+    <p>Account Status: Inactive</p>
+
+{% endif %}
+
+<h2>My Skills</h2>
+
+<ul>
+
+{% for skill in skills %}
+
+    <li>{{ skill }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}

@@ -1,19 +1,36 @@
-from flask import Flask
+from flask import Flask, render_template
 
-# Create Flask application
 app = Flask(__name__)
 
-# Define a route
 @app.route('/')
 def home():
-    return "Hello! Welcome to Flask Development."
 
-@app.route('/about')
-def about():
-    return "This is About Page"
+    return render_template('home.html')
 
-# Run application
+
+@app.route('/dashboard')
+def dashboard():
+
+    user = {
+        "username": "Aswin",
+        "role": "Admin",
+        "active": True
+    }
+
+    skills = [
+        "Python",
+        "Flask",
+        "Cybersecurity",
+        "Networking"
+    ]
+
+    return render_template(
+        'dashboard.html',
+        user=user,
+        skills=skills
+    )
+
+
 if __name__ == '__main__':
     app.run(debug=True)
-
 
